@@ -28,21 +28,21 @@ export function Projects() {
    * ============================================================
    */
   const projects = [
-    // {
-    //   id: 1,
-    //   title: 'Nombre de tu proyecto',
-    //   category: 'Fullstack',
-    //   categoryIcon: 'fa-solid fa-layer-group text-indigo-500 dark:text-indigo-400',
-    //   status: 'En desarrollo',
-    //   description: 'Descripción breve de qué hace el proyecto y qué problema resuelve.',
-    //   features: [
-    //     'Primera funcionalidad principal',
-    //     'Segunda funcionalidad principal',
-    //     'Tercera funcionalidad principal'
-    //   ],
-    //   techs: ['Laravel', 'Vue 3', 'Inertia', 'PostgreSQL'],
-    //   featured: false
-    // }
+    {
+      id: 1,
+      title: 'Sistema de Biblioteca',
+      category: 'Fullstack',
+      categoryIcon: 'fa-solid fa-layer-group text-indigo-500 dark:text-indigo-400',
+      status: 'En desarrollo',
+      description: 'El sistema permite gestionar los libros de una Biblioteca y tambien con un apartado para el visitante de visualizacion de los diferentes tipo de libros y.',
+      features: [
+        'Primera funcionalidad principal',
+        'Segunda funcionalidad principal',
+        'Tercera funcionalidad principal'
+      ],
+      techs: ['Laravel', 'Vue 3', 'Inertia', 'Mysql', 'TailwindCss'],
+      featured: false
+    }
   ];
 
   /*
