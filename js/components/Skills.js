@@ -1,112 +1,123 @@
 export function Skills() {
+  const groups = [
+    {
+      number: '01',
+      title: 'Desarrollo Web',
+      subtitle: 'Interfaces modernas y responsivas',
+      icon: 'fa-solid fa-code',
+      iconClass: 'text-indigo-600 dark:text-indigo-400 bg-indigo-500/10',
+      items: [
+        { name: 'HTML5', icon: 'fa-brands fa-html5 text-orange-500' },
+        { name: 'CSS3', icon: 'fa-brands fa-css3-alt text-blue-500' },
+        { name: 'JavaScript', icon: 'fa-brands fa-js text-amber-500' },
+        { name: 'TailwindCSS', icon: 'fa-solid fa-wind text-cyan-500' },
+        { name: 'Vue.js', icon: 'fa-brands fa-vuejs text-emerald-500' }
+      ]
+    },
+    {
+      number: '02',
+      title: 'Backend & BD',
+      subtitle: 'APIs, lógica de negocio y datos',
+      icon: 'fa-solid fa-server',
+      iconClass: 'text-blue-600 dark:text-blue-400 bg-blue-500/10',
+      items: [
+        { name: 'Laravel 12', icon: 'fa-brands fa-laravel text-red-500' },
+        { name: 'PHP', icon: 'fa-brands fa-php text-indigo-500' },
+        { name: 'MySQL', icon: 'fa-solid fa-database text-blue-500' },
+        { name: 'PostgreSQL', icon: 'fa-solid fa-database text-cyan-500' }
+      ]
+    },
+    {
+      number: '03',
+      title: 'Herramientas',
+      subtitle: 'Entorno, control de versiones y flujo',
+      icon: 'fa-solid fa-screwdriver-wrench',
+      iconClass: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10',
+      items: [
+        { name: 'Git & GitHub', icon: 'fa-brands fa-git-alt text-orange-600' },
+        { name: 'Linux / WSL', icon: 'fa-solid fa-terminal text-emerald-500' },
+        { name: 'Docker', icon: 'fa-brands fa-docker text-sky-500' },
+        { name: 'VS Code', icon: 'fa-solid fa-gear text-indigo-500' }
+      ]
+    }
+  ];
+
+  const cardsHtml = groups
+    .map(
+      (group, idx) => `
+        <article
+          class="surface-card rounded-3xl p-6 sm:p-7 flex flex-col gap-5 hover:-translate-y-1"
+          data-slide-reveal="${idx + 2}"
+        >
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <div class="h-11 w-11 rounded-2xl flex items-center justify-center text-lg ${group.iconClass}">
+                <i class="${group.icon}"></i>
+              </div>
+              <div>
+                <h3 class="font-heading text-lg font-bold" style="color: var(--ink-primary);">
+                  ${group.title}
+                </h3>
+                <p class="text-[11px]" style="color: var(--ink-muted);">
+                  ${group.subtitle}
+                </p>
+              </div>
+            </div>
+            <span class="font-mono-meta text-xs font-bold" style="color: var(--ink-muted);">
+              ${group.number}
+            </span>
+          </div>
+
+          <div class="space-y-2.5">
+            ${group.items
+              .map(
+                (item) => `
+                  <div
+                    class="flex items-center justify-between px-3.5 py-3 rounded-2xl border transition-all hover:translate-x-1"
+                    style="background: var(--bg-surface); border-color: var(--border-subtle);"
+                  >
+                    <div class="flex items-center gap-3">
+                      <i class="${item.icon} text-lg w-5 text-center"></i>
+                      <span class="text-xs sm:text-sm font-bold" style="color: var(--ink-primary);">
+                        ${item.name}
+                      </span>
+                    </div>
+                    <i class="fa-solid fa-check text-[10px]" style="color: var(--accent);"></i>
+                  </div>
+                `
+              )
+              .join('')}
+          </div>
+        </article>
+      `
+    )
+    .join('');
+
   return `
     <section
       id="habilidades"
-      class="relative py-20 border-t border-slate-200/50 dark:border-slate-800/50 overflow-hidden"
+      class="carousel-slide"
+      data-slide="2"
+      data-label="Habilidades"
+      aria-label="Habilidades"
     >
-      <div class="relative z-10 mx-auto max-w-5xl px-4 sm:px-6">
-        <!-- Section Heading -->
-        <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
-          <h2 class="text-3xl sm:text-5xl font-black font-heading tracking-tight text-slate-900 dark:text-white">
-            Mis <span class="gradient-text">Habilidades</span>
-          </h2>
-          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300">
-            Tecnologías y herramientas con las que trabajo en el desarrollo de aplicaciones web.
+      <div class="slide-inner py-6 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4" data-slide-reveal="1">
+          <div class="space-y-2">
+            <span class="font-mono-meta text-xs font-semibold uppercase tracking-widest" style="color: var(--accent);">
+              03 / Stack Técnico
+            </span>
+            <h2 class="font-heading text-3xl sm:text-5xl font-extrabold tracking-tight" style="color: var(--ink-primary);">
+              Mis <span class="gradient-accent">Habilidades</span>
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base max-w-md" style="color: var(--ink-secondary);">
+            Tecnologías y herramientas con las que diseño, construyo y despliego aplicaciones web.
           </p>
         </div>
 
-        <!-- Tech Categories Grid (3 Columns) -->
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <!-- Card 1: Frontend -->
-          <div class="glass-card rounded-3xl p-6 border border-slate-300 dark:border-slate-800 space-y-4">
-            <div class="flex items-center gap-3">
-              <div class="h-10 w-10 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-lg font-bold">
-                <i class="fa-solid fa-code"></i>
-              </div>
-              <h3 class="text-lg font-bold font-heading text-slate-900 dark:text-white">Desarrollo Web</h3>
-            </div>
-            
-            <div class="space-y-2.5 pt-2">
-              <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 flex items-center gap-3 border border-slate-200/60 dark:border-slate-700/60">
-                <i class="fa-brands fa-html5 text-orange-500 text-lg"></i>
-                <span class="text-xs font-bold text-slate-800 dark:text-slate-200">HTML5</span>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 flex items-center gap-3 border border-slate-200/60 dark:border-slate-700/60">
-                <i class="fa-brands fa-css3-alt text-blue-500 text-lg"></i>
-                <span class="text-xs font-bold text-slate-800 dark:text-slate-200">CSS3</span>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 flex items-center gap-3 border border-slate-200/60 dark:border-slate-700/60">
-                <i class="fa-brands fa-js text-amber-500 text-lg"></i>
-                <span class="text-xs font-bold text-slate-800 dark:text-slate-200">JavaScript</span>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 flex items-center gap-3 border border-slate-200/60 dark:border-slate-700/60">
-                <i class="fa-solid fa-wind text-cyan-400 text-lg"></i>
-                <span class="text-xs font-bold text-slate-800 dark:text-slate-200">TailwindCSS</span>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 flex items-center gap-3 border border-slate-200/60 dark:border-slate-700/60">
-                <i class="fa-brands fa-vuejs text-emerald-500 text-lg"></i>
-                <span class="text-xs font-bold text-slate-800 dark:text-slate-200">Vue.js</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 2: Backend & BD -->
-          <div class="glass-card rounded-3xl p-6 border border-slate-300 dark:border-slate-800 space-y-4">
-            <div class="flex items-center gap-3">
-              <div class="h-10 w-10 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center text-lg font-bold">
-                <i class="fa-solid fa-server"></i>
-              </div>
-              <h3 class="text-lg font-bold font-heading text-slate-900 dark:text-white">Backend & BD</h3>
-            </div>
-            
-            <div class="space-y-2.5 pt-2">
-              <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 flex items-center gap-3 border border-slate-200/60 dark:border-slate-700/60">
-                <i class="fa-brands fa-laravel text-red-500 text-lg"></i>
-                <span class="text-xs font-bold text-slate-800 dark:text-slate-200">Laravel 12</span>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 flex items-center gap-3 border border-slate-200/60 dark:border-slate-700/60">
-                <i class="fa-brands fa-php text-indigo-400 text-lg"></i>
-                <span class="text-xs font-bold text-slate-800 dark:text-slate-200">PHP</span>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 flex items-center gap-3 border border-slate-200/60 dark:border-slate-700/60">
-                <i class="fa-solid fa-database text-blue-500 text-lg"></i>
-                <span class="text-xs font-bold text-slate-800 dark:text-slate-200">MySQL</span>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 flex items-center gap-3 border border-slate-200/60 dark:border-slate-700/60">
-                <i class="fa-solid fa-database text-cyan-500 text-lg"></i>
-                <span class="text-xs font-bold text-slate-800 dark:text-slate-200">PostgreSQL</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 3: Herramientas -->
-          <div class="glass-card rounded-3xl p-6 border border-slate-300 dark:border-slate-800 space-y-4">
-            <div class="flex items-center gap-3">
-              <div class="h-10 w-10 rounded-xl bg-cyan-100 dark:bg-cyan-950 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-lg font-bold">
-                <i class="fa-solid fa-screwdriver-wrench"></i>
-              </div>
-              <h3 class="text-lg font-bold font-heading text-slate-900 dark:text-white">Herramientas</h3>
-            </div>
-            
-            <div class="space-y-2.5 pt-2">
-              <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 flex items-center gap-3 border border-slate-200/60 dark:border-slate-700/60">
-                <i class="fa-brands fa-git-alt text-orange-600 text-lg"></i>
-                <span class="text-xs font-bold text-slate-800 dark:text-slate-200">Git & GitHub</span>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 flex items-center gap-3 border border-slate-200/60 dark:border-slate-700/60">
-                <i class="fa-solid fa-terminal text-emerald-500 text-lg"></i>
-                <span class="text-xs font-bold text-slate-800 dark:text-slate-200">Linux / WSL</span>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 flex items-center gap-3 border border-slate-200/60 dark:border-slate-700/60">
-                <i class="fa-brands fa-docker text-blue-400 text-lg"></i>
-                <span class="text-xs font-bold text-slate-800 dark:text-slate-200">Docker</span>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 flex items-center gap-3 border border-slate-200/60 dark:border-slate-700/60">
-                <i class="fa-solid fa-gear text-indigo-400 text-lg"></i>
-                <span class="text-xs font-bold text-slate-800 dark:text-slate-200">VS Code</span>
-              </div>
-            </div>
-          </div>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          ${cardsHtml}
         </div>
       </div>
     </section>

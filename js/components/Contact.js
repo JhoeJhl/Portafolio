@@ -2,122 +2,129 @@ export function Contact() {
   return `
     <section
       id="contacto"
-      class="relative py-24 border-t border-slate-200/50 dark:border-slate-800/50 overflow-hidden"
+      class="carousel-slide"
+      data-slide="4"
+      data-label="Contacto"
+      aria-label="Contacto"
     >
-      <!-- Background Ambient Glow -->
-      <div class="glow-blob w-[500px] h-[500px] bg-indigo-500/10 dark:bg-indigo-500/15 top-10 right-0"></div>
-
-      <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="grid gap-12 lg:grid-cols-12 items-center">
-          <!-- Contact Info Side (Span 5) -->
-          <div class="lg:col-span-5 space-y-8">
-            <div class="space-y-4">
-              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase tracking-widest">
-                <i class="fa-solid fa-paper-plane text-xs"></i>
-                <span>Hablemos</span>
-              </div>
-              <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black font-heading tracking-tight">
-                Construyamos algo <span class="gradient-text">extraordinario</span>
+      <div class="slide-inner py-6">
+        <div class="grid gap-8 lg:grid-cols-12 items-center">
+          <!-- Información de contacto -->
+          <div class="lg:col-span-5 space-y-6" data-slide-reveal="1">
+            <div class="space-y-3">
+              <span class="font-mono-meta text-xs font-semibold uppercase tracking-widest" style="color: var(--accent);">
+                05 / Contacto
+              </span>
+              <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight" style="color: var(--ink-primary);">
+                Construyamos algo <span class="gradient-accent">juntos</span>
               </h2>
-              <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-                ¿Tienes una propuesta, un proyecto en mente o buscas un desarrollador apasionado para tu equipo? Mi bandeja de entrada siempre está abierta.
+              <p class="text-sm sm:text-base leading-relaxed" style="color: var(--ink-secondary);">
+                ¿Tienes una propuesta, un proyecto en mente o buscas un desarrollador para tu equipo? Escríbeme y conversemos.
               </p>
             </div>
 
-            <!-- Interactive Contact Info Cards -->
-            <div class="space-y-4">
-              <!-- Email Card -->
-              <div 
+            <div class="space-y-3">
+              <button
+                type="button"
                 id="copyEmailBtn"
-                class="glass-card rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between group cursor-pointer hover:border-indigo-500/50 transition-all"
-                title="Hacer clic para copiar el correo"
+                class="w-full text-left surface-card-solid rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3 group cursor-pointer hover:-translate-y-0.5"
+                title="Clic para copiar el correo"
               >
-                <div class="flex items-center gap-4">
-                  <div class="h-12 w-12 rounded-xl bg-indigo-100 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-lg">
+                <div class="flex items-center gap-4 min-w-0">
+                  <div
+                    class="h-11 w-11 rounded-xl flex items-center justify-center text-base shrink-0"
+                    style="background: var(--accent-soft); color: var(--accent);"
+                  >
                     <i class="fa-solid fa-envelope"></i>
                   </div>
-                  <div>
-                    <span class="text-[10px] font-black uppercase tracking-wider text-slate-400">Email directo</span>
-                    <p class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                  <div class="min-w-0">
+                    <span class="font-mono-meta text-[10px] uppercase tracking-wider block" style="color: var(--ink-muted);">
+                      Email directo
+                    </span>
+                    <span class="text-xs sm:text-sm font-bold truncate block" style="color: var(--ink-primary);">
                       pinto.12574531@gmail.com
-                    </p>
+                    </span>
                   </div>
                 </div>
-                <span class="h-9 w-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center text-xs group-hover:scale-110 transition-transform">
+                <span
+                  class="h-9 w-9 rounded-xl flex items-center justify-center text-xs shrink-0 transition-transform group-hover:scale-110"
+                  style="background: var(--bg-page); color: var(--ink-secondary);"
+                >
                   <i class="fa-regular fa-copy"></i>
                 </span>
-              </div>
+              </button>
 
-              <!-- Location / Status Card -->
-              <div class="glass-card rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 flex items-center gap-4">
-                <div class="h-12 w-12 rounded-xl bg-emerald-100 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg">
+              <div class="surface-card-solid rounded-2xl p-4 sm:p-5 flex items-center gap-4">
+                <div class="h-11 w-11 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-base shrink-0">
                   <i class="fa-solid fa-location-dot"></i>
                 </div>
                 <div>
-                  <span class="text-[10px] font-black uppercase tracking-wider text-slate-400">Ubicación & Modalidad</span>
-                  <p class="text-sm font-bold text-slate-900 dark:text-white">
-                    Bolivia (Disponible Remoto & Presencial)
+                  <span class="font-mono-meta text-[10px] uppercase tracking-wider block" style="color: var(--ink-muted);">
+                    Ubicación &amp; Modalidad
+                  </span>
+                  <p class="text-xs sm:text-sm font-bold" style="color: var(--ink-primary);">
+                    Bolivia (Remoto &amp; Presencial)
                   </p>
                 </div>
               </div>
             </div>
 
-            <!-- Social Links Grid -->
-            <div>
-              <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-3">Redes profesionales</p>
+            <!-- Redes + Footer inline -->
+            <div class="space-y-4 pt-1">
               <div class="flex gap-3">
                 <a
-                  class="flex-1 px-4 py-3 rounded-xl glass-card text-center text-xs font-bold text-slate-800 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center gap-2 transition-all"
                   href="https://github.com/JhoeJhl"
                   target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 btn-secondary py-3 rounded-2xl text-xs font-bold inline-flex items-center justify-center gap-2"
                 >
-                  <i class="fa-brands fa-github text-base"></i>
+                  <i class="fa-brands fa-github text-sm"></i>
                   <span>GitHub</span>
                 </a>
                 <a
-                  class="flex-1 px-4 py-3 rounded-xl glass-card text-center text-xs font-bold text-slate-800 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center gap-2 transition-all"
                   href="https://www.linkedin.com/in/joel-pinto-84219723a/"
                   target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 btn-secondary py-3 rounded-2xl text-xs font-bold inline-flex items-center justify-center gap-2"
                 >
-                  <i class="fa-brands fa-linkedin text-base text-blue-500"></i>
+                  <i class="fa-brands fa-linkedin text-sm text-blue-500"></i>
                   <span>LinkedIn</span>
                 </a>
               </div>
+
+              <p class="font-mono-meta text-[11px] text-center lg:text-left" style="color: var(--ink-muted);">
+                © <span id="year"></span> Joel Freddy Pinto Cutili
+              </p>
             </div>
           </div>
 
-          <!-- Contact Form Side (Span 7) -->
-          <div class="lg:col-span-7">
-            <div class="glass-card rounded-3xl p-8 sm:p-10 border border-slate-200/80 dark:border-slate-800/80 shadow-2xl relative">
-              <h3 class="text-xl font-bold font-heading mb-6 text-slate-900 dark:text-white flex items-center gap-2">
-                <i class="fa-solid fa-paper-plane text-indigo-500 text-base"></i>
-                <span>Enviarme un mensaje</span>
+          <!-- Formulario -->
+          <div class="lg:col-span-7" data-slide-reveal="2">
+            <div class="surface-card-solid rounded-3xl p-6 sm:p-8 lg:p-9 space-y-5">
+              <h3 class="font-heading text-xl font-bold flex items-center gap-2.5" style="color: var(--ink-primary);">
+                <i class="fa-solid fa-paper-plane text-sm" style="color: var(--accent);"></i>
+                <span>Envíame un mensaje</span>
               </h3>
 
-              <form id="contactForm" class="space-y-5">
-                <div>
-                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Nombre completo</label>
-                  <div class="relative">
-                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
-                      <i class="fa-regular fa-user text-sm"></i>
-                    </span>
+              <form id="contactForm" class="space-y-4">
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="font-mono-meta text-[10px] font-semibold uppercase tracking-wider block mb-1.5" style="color: var(--ink-muted);">
+                      Nombre completo
+                    </label>
                     <input
-                      class="w-full rounded-2xl bg-slate-100/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 pl-11 pr-4 py-3.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all outline-none"
+                      class="field-input px-4 py-3 text-sm"
                       type="text"
                       placeholder="Ej. María García"
                       required
                     />
                   </div>
-                </div>
-
-                <div>
-                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Correo electrónico</label>
-                  <div class="relative">
-                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
-                      <i class="fa-regular fa-envelope text-sm"></i>
-                    </span>
+                  <div>
+                    <label class="font-mono-meta text-[10px] font-semibold uppercase tracking-wider block mb-1.5" style="color: var(--ink-muted);">
+                      Correo electrónico
+                    </label>
                     <input
-                      class="w-full rounded-2xl bg-slate-100/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 pl-11 pr-4 py-3.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all outline-none"
+                      class="field-input px-4 py-3 text-sm"
                       type="email"
                       placeholder="tu@email.com"
                       required
@@ -126,25 +133,22 @@ export function Contact() {
                 </div>
 
                 <div>
-                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Tu mensaje</label>
-                  <div class="relative">
-                    <span class="absolute top-4 left-0 pl-4 pointer-events-none text-slate-400">
-                      <i class="fa-regular fa-comment-dots text-sm"></i>
-                    </span>
-                    <textarea
-                      class="h-32 w-full rounded-2xl bg-slate-100/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 pl-11 pr-4 py-3.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all outline-none resize-none"
-                      placeholder="Cuéntame sobre tu proyecto o consulta..."
-                      required
-                    ></textarea>
-                  </div>
+                  <label class="font-mono-meta text-[10px] font-semibold uppercase tracking-wider block mb-1.5" style="color: var(--ink-muted);">
+                    Tu mensaje
+                  </label>
+                  <textarea
+                    class="field-input px-4 py-3 text-sm h-28 resize-none"
+                    placeholder="Cuéntame sobre tu proyecto o propuesta..."
+                    required
+                  ></textarea>
                 </div>
 
                 <button
-                  class="w-full py-4 rounded-2xl bg-gradient-to-r from-indigo-600 via-indigo-700 to-blue-600 text-sm font-bold text-white shadow-xl shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2"
                   type="submit"
+                  class="btn-primary w-full py-3.5 rounded-2xl text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <i class="fa-solid fa-paper-plane text-xs"></i>
-                  <span>Enviar Mensaje</span>
+                  <span>Enviar mensaje</span>
                 </button>
               </form>
             </div>

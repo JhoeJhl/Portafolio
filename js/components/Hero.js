@@ -1,98 +1,145 @@
 export function Hero() {
+  /*
+   * Para usar tu foto personal, simplemente reemplaza el archivo:
+   *   assets/hero-photo.jpg
+   * con tu fotografía (recomendado formato vertical 3:4 o 4:5).
+   */
+  const HERO_PHOTO = 'assets/hero-photo.jpg';
+
   return `
-    <section id="inicio" class="relative mx-auto max-w-4xl px-4 sm:px-6 pt-16 pb-20 text-center flex flex-col items-center justify-center overflow-hidden">
-      <!-- Background Ambient Glow -->
-      <div class="glow-blob w-[500px] h-[500px] bg-indigo-500/10 dark:bg-indigo-500/15 -top-20 left-1/2 -translate-x-1/2"></div>
+    <section
+      id="inicio"
+      class="carousel-slide is-active"
+      data-slide="0"
+      data-label="Inicio"
+      aria-label="Inicio"
+    >
+      <div class="slide-inner py-4">
+        <div class="grid items-center gap-8 lg:gap-12 lg:grid-cols-12">
+          <!-- Columna Foto Grande Protagonista -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-start" data-slide-reveal="1">
+            <div class="hero-photo-frame w-full max-w-[340px] sm:max-w-[390px] lg:max-w-[440px] max-h-[60vh] lg:max-h-[70vh]">
+              <img
+                src="${HERO_PHOTO}"
+                alt="Joel Freddy Pinto Cutili - Portafolio Desarrollador Web Fullstack"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="hero-photo-fallback" style="display: none;">
+                <span class="font-heading text-6xl font-extrabold tracking-tight opacity-90">JP</span>
+                <span class="font-mono-meta text-xs uppercase tracking-widest mt-3 opacity-60">assets/hero-photo.jpg</span>
+              </div>
+              <div class="hero-photo-overlay"></div>
 
-      <div class="relative z-10 space-y-8 max-w-3xl mx-auto">
-        <!-- Main Headline -->
-        <div class="space-y-4">
-          <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black font-heading tracking-tight text-slate-900 dark:text-white leading-tight">
-            Joel Freddy <br />
-            <span class="gradient-text">Pinto Cutili</span>
-          </h1>
-          <p class="text-xl sm:text-2xl font-bold text-indigo-600 dark:text-indigo-400">
-            Desarrollador Web Fullstack & Ing. de Sistemas
-          </p>
-        </div>
+              <!-- Badge flotante inferior sobre la foto -->
+              <div class="absolute bottom-4 inset-x-4 flex items-center justify-between gap-2 text-white">
+                <div class="inline-flex items-center gap-2 rounded-full bg-black/45 backdrop-blur-md border border-white/15 px-3.5 py-1.5 text-[11px] font-semibold">
+                  <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span>Disponible</span>
+                </div>
+                <span class="rounded-full bg-black/45 backdrop-blur-md border border-white/15 px-3 py-1.5 font-mono-meta text-[10px] uppercase tracking-wider text-white/90">
+                  Bolivia · BO
+                </span>
+              </div>
+            </div>
+          </div>
 
-        <!-- Bio Paragraph -->
-        <p class="text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
-          Apasionado por el desarrollo web fullstack. Trabajo creando interfaces modernas y sistemas robustos utilizando 
-          <span class="font-bold text-slate-900 dark:text-white">Laravel 12, Vue.js, PHP, JavaScript</span>, e integración de 
-          <span class="font-bold text-slate-900 dark:text-white">Inteligencia Artificial</span> con bases de datos 
-          <span class="font-bold text-slate-900 dark:text-white">MySQL y PostgreSQL</span>.
-        </p>
+          <!-- Columna Editorial de Presentación -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <div class="space-y-3" data-slide-reveal="1">
+              <div
+                class="inline-flex items-center gap-2.5 rounded-full px-3.5 py-1.5 font-mono-meta text-[11px] font-medium border"
+                style="background: var(--bg-surface); border-color: var(--border-subtle); color: var(--ink-secondary);"
+              >
+                <span class="font-bold" style="color: var(--accent);">01</span>
+                <span>Ing. de Sistemas · 9no Semestre</span>
+              </div>
 
-        <!-- Tech Stack Badges (WITH UNIQUE CLASS hero-tech-badge TO PREVENT GSAP DISAPPEARING BUG) -->
-        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
-          <span class="hero-tech-badge px-3.5 py-2 rounded-xl glass-card text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2 border border-slate-200 dark:border-slate-800 shadow-sm">
-            <i class="fa-brands fa-laravel text-red-500 text-sm"></i> Laravel 12
-          </span>
-          <span class="hero-tech-badge px-3.5 py-2 rounded-xl glass-card text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2 border border-slate-200 dark:border-slate-800 shadow-sm">
-            <i class="fa-brands fa-vuejs text-emerald-500 text-sm"></i> Vue.js
-          </span>
-          <span class="hero-tech-badge px-3.5 py-2 rounded-xl glass-card text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2 border border-slate-200 dark:border-slate-800 shadow-sm">
-            <i class="fa-brands fa-js text-amber-500 text-sm"></i> JavaScript
-          </span>
-          <span class="hero-tech-badge px-3.5 py-2 rounded-xl glass-card text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2 border border-slate-200 dark:border-slate-800 shadow-sm">
-            <i class="fa-brands fa-php text-indigo-500 dark:text-indigo-400 text-sm"></i> PHP
-          </span>
-          <span class="hero-tech-badge px-3.5 py-2 rounded-xl glass-card text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2 border border-slate-200 dark:border-slate-800 shadow-sm">
-            <i class="fa-solid fa-database text-blue-500 text-sm"></i> MySQL & Postgres
-          </span>
-          <span class="hero-tech-badge px-3.5 py-2 rounded-xl glass-card text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2 border border-slate-200 dark:border-slate-800 shadow-sm">
-            <i class="fa-solid fa-robot text-cyan-500 dark:text-cyan-400 text-sm"></i> Integración IA
-          </span>
-        </div>
+              <h1
+                class="font-heading text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight leading-[1.06]"
+                style="color: var(--ink-primary);"
+              >
+                Joel Freddy <br />
+                <span class="gradient-accent">Pinto Cutili</span>
+              </h1>
 
-        <!-- Action Buttons (WITHOUT ICONS INSIDE BUTTONS) -->
-        <div class="flex flex-wrap items-center justify-center gap-4 pt-4">
-          <a
-            href="#proyectos"
-            class="px-8 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-xl shadow-indigo-600/25 hover:shadow-indigo-600/40 hover:scale-105 active:scale-95 transition-all text-center"
-          >
-            Ver proyectos
-          </a>
-          <a
-            href="#contacto"
-            class="px-8 py-4 rounded-2xl glass-card text-slate-700 dark:text-slate-200 font-bold text-sm hover:border-indigo-500/50 hover:scale-105 active:scale-95 transition-all text-center"
-          >
-            Contacto
-          </a>
-          <a
-            href="CV.pdf"
-            target="_blank"
-            class="px-8 py-4 rounded-2xl border border-slate-300 bg-transparent text-slate-600 font-bold text-sm hover:bg-slate-100 hover:scale-105 active:scale-95 transition-all text-center dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800/50"
-          >
-            Visualizar CV
-          </a>
-        </div>
+              <p
+                class="text-base sm:text-lg font-semibold"
+                style="color: var(--ink-secondary);"
+              >
+                Desarrollador Web Fullstack &amp; Integración de IA
+              </p>
+            </div>
 
-        <!-- Centered Academic Summary Card -->
-        <div class="pt-6 w-full max-w-2xl mx-auto">
-          <div class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xl text-center space-y-4">
-            <div class="grid sm:grid-cols-2 gap-4 text-left">
-              <div class="p-4 rounded-2xl bg-slate-100 border border-slate-200 dark:bg-slate-800/60 dark:border-slate-700/60">
-                <span class="text-[10px] font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-400 block mb-1">
+            <p
+              class="text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0"
+              style="color: var(--ink-secondary);"
+              data-slide-reveal="2"
+            >
+              Construyo interfaces limpias y sistemas web robustos combinando
+              <strong style="color: var(--ink-primary);">Laravel 12, Vue.js, PHP y JavaScript</strong>
+              con bases de datos <strong style="color: var(--ink-primary);">MySQL y PostgreSQL</strong>.
+            </p>
+
+            <!-- Botones de Acción (navegan dentro del carrusel) -->
+            <div
+              class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1"
+              data-slide-reveal="3"
+            >
+              <button
+                type="button"
+                data-go-slide="3"
+                class="btn-primary inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl text-sm font-bold cursor-pointer"
+              >
+                <span>Ver proyectos</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+              </button>
+
+              <button
+                type="button"
+                data-go-slide="4"
+                class="btn-secondary inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl text-sm font-bold cursor-pointer"
+              >
+                <span>Hablemos</span>
+              </button>
+
+              <a
+                href="CV.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-3.5 rounded-2xl text-sm font-semibold transition-colors hover:opacity-80"
+                style="color: var(--ink-secondary);"
+              >
+                <i class="fa-regular fa-file-pdf text-sm" style="color: var(--accent);"></i>
+                <span>Visualizar CV</span>
+              </a>
+            </div>
+
+            <!-- Franja de Stack & Formación -->
+            <div
+              class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t max-w-xl mx-auto lg:mx-0 text-left"
+              style="border-color: var(--border-subtle);"
+              data-slide-reveal="4"
+            >
+              <div class="surface-card-solid rounded-2xl p-4">
+                <span class="font-mono-meta text-[10px] uppercase tracking-wider font-semibold" style="color: var(--accent);">
                   Grado Académico
                 </span>
-                <p class="text-xs font-bold text-slate-900 dark:text-white">
+                <p class="text-xs font-bold mt-1" style="color: var(--ink-primary);">
                   Ingeniería de Sistemas (9no Semestre)
                 </p>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                <p class="text-[11px] mt-0.5" style="color: var(--ink-muted);">
                   Informática y Telecomunicaciones
                 </p>
               </div>
 
-              <div class="p-4 rounded-2xl bg-slate-100 border border-slate-200 dark:bg-slate-800/60 dark:border-slate-700/60">
-                <span class="text-[10px] font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-400 block mb-1">
+              <div class="surface-card-solid rounded-2xl p-4">
+                <span class="font-mono-meta text-[10px] uppercase tracking-wider font-semibold" style="color: var(--accent);">
                   Titulación Técnica
                 </span>
-                <p class="text-xs font-bold text-slate-900 dark:text-white">
-                  Técnico Medio en Sistemas Informáticos
+                <p class="text-xs font-bold mt-1" style="color: var(--ink-primary);">
+                  Técnico Medio en Sistemas
                 </p>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                <p class="text-[11px] mt-0.5" style="color: var(--ink-muted);">
                   Desarrollador Web Fullstack
                 </p>
               </div>

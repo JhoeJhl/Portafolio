@@ -3,28 +3,9 @@ export function Projects() {
    * ============================================================
    * CÓMO AÑADIR UN PROYECTO
    * ============================================================
-   *
-   * 1. Copia el objeto de ejemplo que está comentado dentro del
-   *    array "projects" y quita los comentarios (//).
-   * 2. Cambia los valores por los de tu proyecto.
-   * 3. Guarda el archivo: la tarjeta se mostrará automáticamente.
-   *
-   * Campos disponibles:
-   * - id:          Número único del proyecto (1, 2, 3...).
-   * - title:       Nombre del proyecto.
-   * - category:    Categoría visible (ej. "Fullstack", "Backend", "IA").
-   * - categoryIcon: Clases del icono de FontAwesome y su color.
-   * - status:      Estado visible (ej. "En desarrollo", "Completado").
-   * - description: Descripción breve del proyecto.
-   * - features:    Lista de funcionalidades principales (array de textos).
-   * - techs:       Tecnologías usadas (array de textos). Deben coincidir
-   *                con las claves de "techBadgeConfig" para tener color
-   *                e icono; si no coinciden, se usa un badge genérico.
-   * - featured:    true = tarjeta grande de ancho completo (destacado).
-   *                false u omitido = tarjeta normal.
-   *
-   * Para agregar un nuevo icono/tecnología con su color, añade una
-   * entrada en "techBadgeConfig" siguiendo el mismo formato.
+   * Agrega un nuevo objeto dentro del array "projects" con:
+   * - id, title, category, categoryIcon, status, description,
+   *   features (array), techs (array), repoUrl (opcional), featured (bool)
    * ============================================================
    */
   const projects = [
@@ -32,201 +13,168 @@ export function Projects() {
       id: 1,
       title: 'Sistema de Biblioteca',
       category: 'Fullstack',
-      categoryIcon: 'fa-solid fa-layer-group text-indigo-500 dark:text-indigo-400',
+      categoryIcon: 'fa-solid fa-layer-group',
       status: 'En desarrollo',
-      description: 'El sistema permite gestionar los libros de una Biblioteca y tambien con un apartado para el visitante de visualizacion de los diferentes tipo de libros y.',
+      description:
+        'Sistema web para la gestión integral de libros en una biblioteca, junto con un portal público para que los visitantes exploren y filtren las distintas categorías disponibles.',
       features: [
         'Primera funcionalidad principal',
         'Segunda funcionalidad principal',
         'Tercera funcionalidad principal'
       ],
-      techs: ['Laravel', 'Vue 3', 'Inertia', 'Mysql', 'TailwindCss'],
-      featured: false
+      techs: ['Laravel', 'Vue 3', 'Inertia', 'MySQL', 'TailwindCSS'],
+      repoUrl: 'https://github.com/JhoeJhl',
+      featured: true
     }
   ];
 
-  /*
-   * Iconos y colores para los badges de tecnologías.
-   * Puedes agregar más tecnologías aquí.
-   */
   const techBadgeConfig = {
-    Laravel: { icon: 'fa-brands fa-laravel', style: 'bg-red-500/10 text-red-600 border-red-500/30 hover:bg-red-500/20 dark:text-red-400' },
-    'Vue 3': { icon: 'fa-brands fa-vuejs', style: 'bg-emerald-500/10 text-emerald-600 border-emerald-500/30 hover:bg-emerald-500/20 dark:text-emerald-400' },
-    Inertia: { icon: 'fa-solid fa-bolt', style: 'bg-purple-500/10 text-purple-600 border-purple-500/30 hover:bg-purple-500/20 dark:text-purple-400' },
-    PostgreSQL: { icon: 'fa-solid fa-database', style: 'bg-sky-500/10 text-sky-600 border-sky-500/30 hover:bg-sky-500/20 dark:text-sky-400' },
-    MySQL: { icon: 'fa-solid fa-database', style: 'bg-blue-500/10 text-blue-600 border-blue-500/30 hover:bg-blue-500/20 dark:text-blue-400' },
-    Tailwind: { icon: 'fa-solid fa-wind', style: 'bg-cyan-500/10 text-cyan-600 border-cyan-500/30 hover:bg-cyan-500/20 dark:text-cyan-400' },
-    Redis: { icon: 'fa-solid fa-server', style: 'bg-red-600/10 text-red-600 border-red-600/30 hover:bg-red-600/20 dark:text-red-500' },
-    Docker: { icon: 'fa-brands fa-docker', style: 'bg-blue-500/10 text-blue-600 border-blue-500/30 hover:bg-blue-500/20 dark:text-blue-400' },
-    AWS: { icon: 'fa-brands fa-aws', style: 'bg-amber-600/10 text-amber-600 border-amber-600/30 hover:bg-amber-600/20 dark:text-amber-500' },
-    IA: { icon: 'fa-solid fa-robot', style: 'bg-cyan-500/10 text-cyan-700 border-cyan-500/30 hover:bg-cyan-500/20 dark:text-cyan-300' },
-    Stripe: { icon: 'fa-brands fa-stripe-s', style: 'bg-indigo-500/10 text-indigo-600 border-indigo-500/30 hover:bg-indigo-500/20 dark:text-indigo-400' },
-    Git: { icon: 'fa-brands fa-git-alt', style: 'bg-orange-600/10 text-orange-600 border-orange-600/30 hover:bg-orange-600/20 dark:text-orange-500' },
-    Testing: { icon: 'fa-solid fa-vial', style: 'bg-green-500/10 text-green-600 border-green-500/30 hover:bg-green-500/20 dark:text-green-400' },
-    WebSockets: { icon: 'fa-solid fa-plug', style: 'bg-yellow-500/10 text-yellow-700 border-yellow-500/30 hover:bg-yellow-500/20 dark:text-yellow-400' },
-    Sanctum: { icon: 'fa-solid fa-shield-halved', style: 'bg-slate-500/10 text-slate-600 border-slate-500/30 hover:bg-slate-500/20 dark:bg-slate-700/40 dark:text-slate-300 dark:border-slate-600/30' },
-    'REST API': { icon: 'fa-solid fa-network-wired', style: 'bg-indigo-500/10 text-indigo-600 border-indigo-500/30 hover:bg-indigo-500/20 dark:text-indigo-400' }
+    Laravel: { icon: 'fa-brands fa-laravel', cls: 'text-red-600 dark:text-red-400 bg-red-500/10 border-red-500/25' },
+    'Vue 3': { icon: 'fa-brands fa-vuejs', cls: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/25' },
+    Inertia: { icon: 'fa-solid fa-bolt', cls: 'text-purple-600 dark:text-purple-400 bg-purple-500/10 border-purple-500/25' },
+    PostgreSQL: { icon: 'fa-solid fa-database', cls: 'text-sky-600 dark:text-sky-400 bg-sky-500/10 border-sky-500/25' },
+    MySQL: { icon: 'fa-solid fa-database', cls: 'text-blue-600 dark:text-blue-400 bg-blue-500/10 border-blue-500/25' },
+    Mysql: { icon: 'fa-solid fa-database', cls: 'text-blue-600 dark:text-blue-400 bg-blue-500/10 border-blue-500/25' },
+    Tailwind: { icon: 'fa-solid fa-wind', cls: 'text-cyan-600 dark:text-cyan-400 bg-cyan-500/10 border-cyan-500/25' },
+    TailwindCSS: { icon: 'fa-solid fa-wind', cls: 'text-cyan-600 dark:text-cyan-400 bg-cyan-500/10 border-cyan-500/25' },
+    TailwindCss: { icon: 'fa-solid fa-wind', cls: 'text-cyan-600 dark:text-cyan-400 bg-cyan-500/10 border-cyan-500/25' },
+    Redis: { icon: 'fa-solid fa-server', cls: 'text-red-600 dark:text-red-400 bg-red-500/10 border-red-500/25' },
+    Docker: { icon: 'fa-brands fa-docker', cls: 'text-sky-600 dark:text-sky-400 bg-sky-500/10 border-sky-500/25' },
+    IA: { icon: 'fa-solid fa-robot', cls: 'text-cyan-700 dark:text-cyan-300 bg-cyan-500/10 border-cyan-500/25' },
+    Git: { icon: 'fa-brands fa-git-alt', cls: 'text-orange-600 dark:text-orange-400 bg-orange-500/10 border-orange-500/25' },
+    'REST API': { icon: 'fa-solid fa-network-wired', cls: 'text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 border-indigo-500/25' }
   };
 
   const renderBadge = (tech) => {
-    const config = techBadgeConfig[tech] || {
+    const cfg = techBadgeConfig[tech] || {
       icon: 'fa-solid fa-code',
-      style: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'
+      cls: 'text-slate-600 dark:text-slate-300 bg-slate-500/10 border-slate-500/20'
     };
-
     return `
-      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border ${config.style} transition-all hover:scale-105 shadow-sm">
-        <i class="${config.icon} text-xs"></i>
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-bold border ${cfg.cls}">
+        <i class="${cfg.icon} text-[11px]"></i>
         <span>${tech}</span>
       </span>
     `;
   };
 
-  const renderProjectCard = (project) => {
-    if (project.featured) {
-      return `
-        <article class="project-card glass-card rounded-3xl p-7 sm:p-9 border-2 border-amber-500/40 bg-gradient-to-br from-amber-50 via-white to-indigo-50 dark:from-amber-950/20 dark:via-slate-900 dark:to-indigo-950/40 shadow-2xl relative overflow-hidden group col-span-full">
-          <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-amber-500/20 transition-all duration-500"></div>
-
-          <div class="relative z-10 space-y-6">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-700 text-xs font-black uppercase tracking-widest border border-amber-300 shadow-inner dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/40">
-                <i class="${project.categoryIcon}"></i>
-                <span>${project.category}</span>
-              </span>
-              <span class="text-xs font-bold text-amber-700 bg-amber-100/80 px-3 py-1 rounded-lg border border-amber-200 dark:text-amber-300 dark:bg-amber-500/10 dark:border-amber-500/30">
-                <i class="fa-solid fa-hammer text-[10px] mr-1"></i> ${project.status}
-              </span>
-            </div>
-
-            <div class="space-y-3">
-              <h3 class="text-2xl sm:text-4xl font-black font-heading text-slate-900 dark:text-white tracking-tight">
-                <span class="bg-gradient-to-r from-amber-600 via-amber-500 to-amber-700 bg-clip-text text-transparent dark:from-amber-200 dark:via-amber-400 dark:to-amber-100">
-                  ${project.title}
-                </span>
-              </h3>
-              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-4xl">
-                ${project.description}
-              </p>
-            </div>
-
-            <div class="space-y-2 pt-2">
-              <h4 class="text-xs font-black uppercase tracking-wider text-amber-600 flex items-center gap-2 dark:text-amber-400/90">
-                <i class="fa-solid fa-list-check text-xs"></i> Funcionalidades principales
-              </h4>
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-                ${project.features.map(feature => `
-                  <div class="flex items-center gap-2 p-2.5 rounded-xl bg-white/70 border border-slate-200 text-xs font-bold text-slate-700 dark:bg-slate-800/60 dark:border-slate-700/60 dark:text-slate-200">
-                    <i class="fa-solid fa-circle-check text-amber-500 text-xs shrink-0 dark:text-amber-400"></i>
-                    <span>${feature}</span>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-
-            <div class="space-y-2 pt-2">
-              <h4 class="text-xs font-black uppercase tracking-wider text-slate-500 flex items-center gap-2 dark:text-slate-400">
-                <i class="fa-solid fa-microchip text-xs"></i> Stack tecnológico
-              </h4>
-              <div class="flex flex-wrap gap-2">
-                ${project.techs.map(renderBadge).join('')}
-              </div>
-            </div>
-
-            <div class="pt-6 border-t border-amber-500/20 flex flex-wrap items-center justify-between gap-4">
-              <a class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-all hover:scale-105 inline-flex items-center gap-2 dark:bg-white dark:hover:bg-slate-100 dark:text-slate-900" href="https://github.com/JhoeJhl" target="_blank" rel="noopener noreferrer">
-                <i class="fa-brands fa-github text-base"></i>
-                <span>Ver repositorio en GitHub</span>
-              </a>
-              <span class="text-xs font-bold text-slate-500 dark:text-slate-400">
-                <i class="fa-solid fa-code-branch mr-1"></i> Repositorio en construcción
-              </span>
-            </div>
-          </div>
-        </article>
-      `;
-    }
-
-    return `
-      <article class="project-card glass-card rounded-3xl p-6 sm:p-7 border border-slate-200 flex flex-col justify-between space-y-6 hover:border-indigo-500/40 transition-all duration-300 group dark:border-slate-800/80">
-        <div class="space-y-4">
-          <div class="flex items-start justify-between gap-2">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-indigo-600 text-[11px] font-bold border border-slate-200 dark:bg-slate-800/90 dark:text-indigo-300 dark:border-slate-700">
-              <i class="${project.categoryIcon} text-xs"></i>
+  const renderProjectCard = (project, index) => `
+    <article
+      class="surface-card-solid rounded-3xl overflow-hidden flex flex-col justify-between ${
+        project.featured ? 'md:col-span-2 lg:col-span-3' : ''
+      }"
+      data-slide-reveal="${Math.min(index + 2, 4)}"
+    >
+      <div class="grid ${project.featured ? 'lg:grid-cols-12' : 'grid-cols-1'} h-full">
+        <!-- Banner visual / cabecera -->
+        <div
+          class="${project.featured ? 'lg:col-span-5 border-b lg:border-b-0 lg:border-r' : 'border-b'} p-7 sm:p-8 flex flex-col justify-between min-h-[210px] relative overflow-hidden"
+          style="background: linear-gradient(145deg, rgba(59,79,228,0.12), rgba(14,165,233,0.08)); border-color: var(--border-subtle);"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold border"
+              style="background: var(--bg-surface); border-color: var(--border-subtle); color: var(--accent);"
+            >
+              <i class="${project.categoryIcon} text-[10px]"></i>
               <span>${project.category}</span>
             </span>
-            <span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full border border-emerald-200 shrink-0 dark:text-emerald-300 dark:bg-emerald-500/10 dark:border-emerald-500/30">
-              ${project.status}
+            <span class="font-mono-meta text-2xl font-bold opacity-30" style="color: var(--ink-primary);">
+              0${index + 1}
             </span>
           </div>
 
-          <div class="space-y-2">
-            <h3 class="text-lg sm:text-xl font-bold font-heading text-slate-900 group-hover:text-indigo-600 transition-colors dark:text-white dark:group-hover:text-indigo-400">
+          <div class="space-y-2 mt-8">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-600 dark:text-amber-400">
+              <span class="h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+              ${project.status}
+            </span>
+            <h3 class="font-heading text-2xl sm:text-3xl font-extrabold tracking-tight" style="color: var(--ink-primary);">
               ${project.title}
             </h3>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed dark:text-slate-300">
-              ${project.description}
-            </p>
           </div>
-
-          <ul class="space-y-1.5">
-            ${project.features.map(feature => `
-              <li class="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-400">
-                <i class="fa-solid fa-circle-check text-emerald-500 text-[10px] mt-0.5 shrink-0 dark:text-emerald-400"></i>
-                <span>${feature}</span>
-              </li>
-            `).join('')}
-          </ul>
         </div>
 
-        <div class="space-y-4">
-          <div class="flex flex-wrap gap-1.5 pt-2">
-            ${project.techs.map(renderBadge).join('')}
+        <!-- Detalles del proyecto -->
+        <div class="${project.featured ? 'lg:col-span-7' : ''} p-7 sm:p-8 flex flex-col justify-between gap-6">
+          <div class="space-y-5">
+            <p class="text-sm sm:text-base leading-relaxed" style="color: var(--ink-secondary);">
+              ${project.description}
+            </p>
+
+            <div class="space-y-2.5">
+              <h4 class="font-mono-meta text-[11px] font-semibold uppercase tracking-wider" style="color: var(--ink-muted);">
+                Funcionalidades principales
+              </h4>
+              <ul class="grid sm:grid-cols-2 gap-2.5">
+                ${project.features
+                  .map(
+                    (f) => `
+                      <li
+                        class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border text-xs font-semibold"
+                        style="background: var(--bg-page); border-color: var(--border-subtle); color: var(--ink-primary);"
+                      >
+                        <i class="fa-solid fa-circle-check text-emerald-500 text-xs shrink-0"></i>
+                        <span>${f}</span>
+                      </li>
+                    `
+                  )
+                  .join('')}
+              </ul>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              ${project.techs.map(renderBadge).join('')}
+            </div>
           </div>
 
-          <div class="pt-4 border-t border-slate-200 flex justify-between items-center text-xs font-bold dark:border-slate-800/80">
-            <a class="text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition-colors dark:text-slate-300 dark:hover:text-white" href="https://github.com/JhoeJhl" target="_blank" rel="noopener noreferrer">
-              <i class="fa-brands fa-github text-base"></i>
-              <span>Ver en GitHub</span>
+          <div
+            class="pt-5 border-t flex flex-wrap items-center justify-between gap-4"
+            style="border-color: var(--border-subtle);"
+          >
+            <a
+              href="${project.repoUrl || 'https://github.com/JhoeJhl'}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-xs font-bold"
+            >
+              <i class="fa-brands fa-github text-sm"></i>
+              <span>Ver repositorio en GitHub</span>
             </a>
-            <span class="text-[10px] font-bold text-slate-400 dark:text-slate-500">
+
+            <span class="font-mono-meta text-[11px]" style="color: var(--ink-muted);">
               <i class="fa-solid fa-code-branch mr-1"></i> En construcción
             </span>
           </div>
         </div>
-      </article>
-    `;
-  };
+      </div>
+    </article>
+  `;
 
-  /*
-   * Estado visual cuando todavía no hay proyectos.
-   * Se muestra automáticamente mientras el array "projects" esté vacío.
-   */
   const renderEmptyState = () => `
-    <div class="project-card glass-card col-span-full rounded-3xl border border-dashed border-slate-300 p-10 sm:p-14 text-center dark:border-slate-700">
-      <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-600 text-2xl dark:bg-indigo-950/60 dark:text-indigo-400">
+    <div
+      class="surface-card-solid col-span-full rounded-3xl border-dashed p-12 text-center space-y-4"
+      data-slide-reveal="2"
+    >
+      <div
+        class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl text-2xl"
+        style="background: var(--accent-soft); color: var(--accent);"
+      >
         <i class="fa-solid fa-diagram-project"></i>
       </div>
-
-      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-700 text-[11px] font-black uppercase tracking-widest border border-amber-200 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/30">
-        <span class="h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse"></span>
-        En desarrollo
-      </span>
-
-      <h3 class="mt-4 text-xl sm:text-2xl font-black font-heading text-slate-900 dark:text-white">
+      <h3 class="font-heading text-2xl font-bold" style="color: var(--ink-primary);">
         Proyectos en preparación
       </h3>
-      <p class="mx-auto mt-2 max-w-xl text-sm text-slate-600 dark:text-slate-400">
-        Estoy construyendo y documentando nuevos proyectos fullstack. Muy pronto estarán disponibles aquí y en mi GitHub.
+      <p class="mx-auto max-w-md text-sm" style="color: var(--ink-secondary);">
+        Estoy documentando nuevos proyectos fullstack. Muy pronto estarán publicados aquí.
       </p>
-
       <a
         href="https://github.com/JhoeJhl"
         target="_blank"
         rel="noopener noreferrer"
-        class="mt-6 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all hover:scale-105 dark:bg-white dark:hover:bg-slate-100 dark:text-slate-900"
+        class="btn-primary inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-xs font-bold"
       >
-        <i class="fa-brands fa-github text-base"></i>
+        <i class="fa-brands fa-github text-sm"></i>
         <span>Visitar mi GitHub</span>
       </a>
     </div>
@@ -235,25 +183,27 @@ export function Projects() {
   return `
     <section
       id="proyectos"
-      class="relative py-20 border-t border-slate-200/60 dark:border-slate-800/50 overflow-hidden"
+      class="carousel-slide"
+      data-slide="3"
+      data-label="Proyectos"
+      aria-label="Proyectos"
     >
-      <div class="glow-blob w-[500px] h-[500px] bg-indigo-500/10 dark:bg-indigo-600/10 bottom-0 left-0"></div>
-
-      <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border border-indigo-500/30 text-indigo-600 text-xs font-bold uppercase tracking-widest mb-2 dark:text-indigo-400">
-            <i class="fa-solid fa-code-fork text-xs"></i>
-            <span>Portafolio de Soluciones</span>
+      <div class="slide-inner py-6 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4" data-slide-reveal="1">
+          <div class="space-y-2">
+            <span class="font-mono-meta text-xs font-semibold uppercase tracking-widest" style="color: var(--accent);">
+              04 / Trabajo Seleccionado
+            </span>
+            <h2 class="font-heading text-3xl sm:text-5xl font-extrabold tracking-tight" style="color: var(--ink-primary);">
+              Proyectos <span class="gradient-accent">Destacados</span>
+            </h2>
           </div>
-          <h2 class="text-3xl sm:text-5xl font-black font-heading tracking-tight text-slate-900 dark:text-white">
-            Proyectos <span class="gradient-text">Destacados</span>
-          </h2>
-          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300">
-            Pronto estaré publicando aquí los proyectos fullstack en los que estoy trabajando con Laravel, Vue.js, Inertia, PostgreSQL e Inteligencia Artificial.
+          <p class="text-sm sm:text-base max-w-md" style="color: var(--ink-secondary);">
+            Soluciones fullstack desarrolladas con Laravel, Vue.js, Inertia, MySQL, PostgreSQL e Inteligencia Artificial.
           </p>
         </div>
 
-        <div id="projectsGrid" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div id="projectsGrid" class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           ${projects.length ? projects.map(renderProjectCard).join('') : renderEmptyState()}
         </div>
       </div>
